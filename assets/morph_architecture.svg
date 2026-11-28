@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220">
+  <rect width="880" height="220" rx="12" fill="#0F172A"/>
+  <text x="28" y="34" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">How pptx-morph Achieves Keynote-Grade Magic Move in OOXML</text>
+  <g transform="translate(28, 56)">
+    <rect x="0" y="0" width="190" height="128" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="16" y="26" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">1. !!Explicit Naming</text>
+    <text x="16" y="52" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Prefix shapes with !!</text>
+    <text x="16" y="72" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">so PowerPoint matches</text>
+    <text x="16" y="92" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">objects deterministically</text>
+    <text x="16" y="112" fill="#64748B" font-family="monospace" font-size="11">!!data_packet</text>
+  </g>
+  <g transform="translate(240, 56)">
+    <rect x="0" y="0" width="190" height="128" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="16" y="26" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">2. Ghost Pre-Staging</text>
+    <text x="16" y="52" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Stage new elements at</text>
+    <text x="16" y="72" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">alpha=0 on prior slide</text>
+    <text x="16" y="92" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">to stop off-screen fly-in</text>
+    <text x="16" y="112" fill="#64748B" font-family="monospace" font-size="11">&lt;a:alpha val="0"/&gt;</text>
+  </g>
+  <g transform="translate(452, 56)">
+    <rect x="0" y="0" width="190" height="128" rx="8" fill="#1E293B" stroke="#334155"/>
+    <text x="16" y="26" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">3. Clone &amp; Mutate</text>
+    <text x="16" y="52" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Deep-copy slide XML,</text>
+    <text x="16" y="72" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">assign unique cNvPr ids,</text>
+    <text x="16" y="92" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">mutate 1 focus group</text>
+    <text x="16" y="112" fill="#64748B" font-family="monospace" font-size="11">clone_slide(prs, s)</text>
+  </g>
+  <g transform="translate(664, 56)">
+    <rect x="0" y="0" width="188" height="128" rx="8" fill="#1E293B" stroke="#38BDF8"/>
+    <text x="16" y="26" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">4. mc:AlternateContent</text>
+    <text x="16" y="52" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Inject p159:morph +</text>
+    <text x="16" y="72" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">p14:dur="2000" with</text>
+    <text x="16" y="92" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">clean &lt;p:fade/&gt; fallback</text>
+    <text x="16" y="112" fill="#64748B" font-family="monospace" font-size="11">option="byObject"</text>
+  </g>
+</svg>
